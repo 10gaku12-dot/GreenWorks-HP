@@ -666,6 +666,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .btn-back:hover { background: rgba(255,255,255,0.14); color: var(--white); }
 
+/* タッチ操作を確実にする（iOS Safari対応） */
+.shindan-opt,
+#next1, #next2, #diagnoseBtn,
+.btn-back, #resetBtn {
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* 次へ・診断ボタン 強化 */
 #next1, #next2 {
   padding: 15px 40px !important; font-size: 1rem !important;
@@ -679,6 +690,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 #diagnoseBtn:not([disabled]) {
   animation: pulse-btn 2s ease-in-out infinite;
+}
+#next1:disabled, #next2:disabled, #diagnoseBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  animation: none;
 }
 
 /* 診断結果 */
@@ -1368,17 +1384,17 @@ footer {
       <div class="shindan-panel active" id="panel1">
         <div class="shindan-q"><span>Q1.</span> 設置をお考えのスペースはどのくらいですか？</div>
         <div class="shindan-options">
-          <button class="shindan-opt" data-step="1" data-val="small">
+          <button type="button" class="shindan-opt" data-step="1" data-val="small">
             <span class="shindan-opt-icon">🏠</span>
             <span>小型</span>
             <span style="font-size:0.75rem;opacity:0.7">〜10坪</span>
           </button>
-          <button class="shindan-opt" data-step="1" data-val="medium">
+          <button type="button" class="shindan-opt" data-step="1" data-val="medium">
             <span class="shindan-opt-icon">🏢</span>
             <span>中型</span>
             <span style="font-size:0.75rem;opacity:0.7">10〜30坪</span>
           </button>
-          <button class="shindan-opt" data-step="1" data-val="large">
+          <button type="button" class="shindan-opt" data-step="1" data-val="large">
             <span class="shindan-opt-icon">🏗️</span>
             <span>大型</span>
             <span style="font-size:0.75rem;opacity:0.7">30坪以上</span>
@@ -1386,7 +1402,7 @@ footer {
         </div>
         <div class="shindan-nav">
           <div></div>
-          <button class="btn btn-primary" id="next1" disabled>次へ進む →</button>
+          <button type="button" class="btn btn-primary" id="next1" disabled>次へ進む →</button>
         </div>
       </div>
 
@@ -1394,28 +1410,28 @@ footer {
       <div class="shindan-panel" id="panel2">
         <div class="shindan-q"><span>Q2.</span> 主な用途を教えてください</div>
         <div class="shindan-options">
-          <button class="shindan-opt" data-step="2" data-val="house">
+          <button type="button" class="shindan-opt" data-step="2" data-val="house">
             <span class="shindan-opt-icon">🏡</span><span>住宅</span>
           </button>
-          <button class="shindan-opt" data-step="2" data-val="shop">
+          <button type="button" class="shindan-opt" data-step="2" data-val="shop">
             <span class="shindan-opt-icon">🛍️</span><span>店舗</span>
           </button>
-          <button class="shindan-opt" data-step="2" data-val="office">
+          <button type="button" class="shindan-opt" data-step="2" data-val="office">
             <span class="shindan-opt-icon">💼</span><span>事務所</span>
           </button>
-          <button class="shindan-opt" data-step="2" data-val="storage">
+          <button type="button" class="shindan-opt" data-step="2" data-val="storage">
             <span class="shindan-opt-icon">📦</span><span>倉庫</span>
           </button>
-          <button class="shindan-opt" data-step="2" data-val="hobby">
+          <button type="button" class="shindan-opt" data-step="2" data-val="hobby">
             <span class="shindan-opt-icon">🎨</span><span>趣味部屋</span>
           </button>
-          <button class="shindan-opt" data-step="2" data-val="stay">
+          <button type="button" class="shindan-opt" data-step="2" data-val="stay">
             <span class="shindan-opt-icon">🏕️</span><span>宿泊施設</span>
           </button>
         </div>
         <div class="shindan-nav">
-          <button class="btn-back" id="back2">← 戻る</button>
-          <button class="btn btn-primary" id="next2" disabled>次へ進む →</button>
+          <button type="button" class="btn-back" id="back2">← 戻る</button>
+          <button type="button" class="btn btn-primary" id="next2" disabled>次へ進む →</button>
         </div>
       </div>
 
@@ -1423,26 +1439,26 @@ footer {
       <div class="shindan-panel" id="panel3">
         <div class="shindan-q"><span>Q3.</span> ご予算の目安を教えてください</div>
         <div class="shindan-options">
-          <button class="shindan-opt" data-step="3" data-val="budget1">
+          <button type="button" class="shindan-opt" data-step="3" data-val="budget1">
             <span class="shindan-opt-icon">💴</span>
             <span>〜300万円</span>
           </button>
-          <button class="shindan-opt" data-step="3" data-val="budget2">
+          <button type="button" class="shindan-opt" data-step="3" data-val="budget2">
             <span class="shindan-opt-icon">💵</span>
             <span>300〜700万円</span>
           </button>
-          <button class="shindan-opt" data-step="3" data-val="budget3">
+          <button type="button" class="shindan-opt" data-step="3" data-val="budget3">
             <span class="shindan-opt-icon">💰</span>
             <span>700〜1500万円</span>
           </button>
-          <button class="shindan-opt" data-step="3" data-val="budget4">
+          <button type="button" class="shindan-opt" data-step="3" data-val="budget4">
             <span class="shindan-opt-icon">🏦</span>
             <span>1500万円以上</span>
           </button>
         </div>
         <div class="shindan-nav">
-          <button class="btn-back" id="back3">← 戻る</button>
-          <button class="btn btn-primary" id="diagnoseBtn" disabled>✨ 今すぐ無料診断する</button>
+          <button type="button" class="btn-back" id="back3">← 戻る</button>
+          <button type="button" class="btn btn-primary" id="diagnoseBtn" disabled>✨ 今すぐ無料診断する</button>
         </div>
       </div>
 
@@ -1454,7 +1470,7 @@ footer {
         </div>
         <div class="result-grid" id="result-grid"></div>
         <div class="result-reset">
-          <button class="btn-reset" id="resetBtn">← もう一度診断する</button>
+          <button type="button" class="btn-reset" id="resetBtn">← もう一度診断する</button>
         </div>
       </div>
     </div>
@@ -2161,7 +2177,11 @@ function goToStep(step) {
 }
 
 document.querySelectorAll('.shindan-opt').forEach(btn => {
-  btn.addEventListener('click', () => {
+  let _handled = false;
+  const selectOption = (e) => {
+    e.preventDefault();
+    if (e.type === 'click' && _handled) { _handled = false; return; }
+    if (e.type === 'pointerup') _handled = true;
     const step = btn.dataset.step;
     const panel = document.getElementById(`panel${step}`);
     panel.querySelectorAll('.shindan-opt').forEach(b => b.classList.remove('selected'));
@@ -2169,16 +2189,24 @@ document.querySelectorAll('.shindan-opt').forEach(btn => {
     const key = step === '1' ? 'space' : step === '2' ? 'purpose' : 'budget';
     answers[key] = btn.dataset.val;
     const nextBtn = document.getElementById(step === '3' ? 'diagnoseBtn' : `next${step}`);
-    if (nextBtn) nextBtn.disabled = false;
-  });
+    if (nextBtn) { nextBtn.disabled = false; nextBtn.removeAttribute('disabled'); }
+  };
+  btn.addEventListener('pointerup', selectOption);
+  btn.addEventListener('click', selectOption);
 });
 
-document.getElementById('next1').addEventListener('click', () => goToStep(2));
-document.getElementById('next2').addEventListener('click', () => goToStep(3));
-document.getElementById('back2').addEventListener('click', () => goToStep(1));
-document.getElementById('back3').addEventListener('click', () => goToStep(2));
+const _bindNav = (id, fn) => {
+  const el = document.getElementById(id);
+  let _navHandled = false;
+  el.addEventListener('pointerup', (e) => { e.preventDefault(); _navHandled = true; fn(); });
+  el.addEventListener('click', (e) => { if (_navHandled) { _navHandled = false; return; } fn(); });
+};
+_bindNav('next1', () => goToStep(2));
+_bindNav('next2', () => goToStep(3));
+_bindNav('back2', () => goToStep(1));
+_bindNav('back3', () => goToStep(2));
 
-document.getElementById('diagnoseBtn').addEventListener('click', () => {
+const _runDiagnose = () => {
   const matches = getMatches();
   const purposeLabels = { house:'住宅', shop:'店舗', office:'事務所', storage:'倉庫', hobby:'趣味部屋', stay:'宿泊施設' };
   const spaceLabels = { small:'小型(〜10坪)', medium:'中型(10〜30坪)', large:'大型(30坪以上)' };
@@ -2206,17 +2234,19 @@ document.getElementById('diagnoseBtn').addEventListener('click', () => {
   document.querySelectorAll('.shindan-panel').forEach(p => p.style.display = 'none');
   document.querySelector('.shindan-steps').style.display = 'none';
   document.getElementById('shindan-result').style.display = 'block';
-});
+};
+_bindNav('diagnoseBtn', _runDiagnose);
 
-document.getElementById('resetBtn').addEventListener('click', () => {
+const _runReset = () => {
   answers.space = answers.purpose = answers.budget = null;
   document.querySelectorAll('.shindan-opt').forEach(b => b.classList.remove('selected'));
-  document.querySelectorAll('#next1, #next2, #diagnoseBtn').forEach(b => b.disabled = true);
+  document.querySelectorAll('#next1, #next2, #diagnoseBtn').forEach(b => { b.disabled = true; b.setAttribute('disabled', ''); });
   document.getElementById('shindan-result').style.display = 'none';
   document.querySelectorAll('.shindan-panel').forEach(p => p.style.display = '');
   document.querySelector('.shindan-steps').style.display = '';
   goToStep(1);
-});
+};
+_bindNav('resetBtn', _runReset);
 
 /* ===== お問い合わせフォーム ===== */
 document.getElementById('contactForm').addEventListener('submit', e => {
