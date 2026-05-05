@@ -479,6 +479,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
               linear-gradient(160deg, #050e08 0%, #0b1e10 35%, #071209 70%, #040a06 100%);
   color: var(--white);
   position: relative;
+  z-index: 1000;
   overflow: hidden;
   padding: 100px 0 110px;
 }
@@ -658,6 +659,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .shindan-nav {
   display: flex; justify-content: space-between; align-items: center;
   margin-top: 36px;
+  position: relative; z-index: 10;
 }
 .btn-back {
   background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7);
@@ -1177,6 +1179,18 @@ footer {
     border-top: 1px solid rgba(82,183,136,0.25);
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     gap: 10px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: auto;
+  }
+  /* AI診断セクション表示中はCTAバーを退避 */
+  .mobile-bottom-cta.shindan-active {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* AI診断セクションのモバイル下余白（CTAバー分） */
+  #shindan {
+    padding-bottom: calc(110px + 80px + env(safe-area-inset-bottom));
   }
   .mobile-bottom-cta a {
     flex: 1; display: flex; align-items: center; justify-content: center;
@@ -2247,6 +2261,25 @@ const _runReset = () => {
   goToStep(1);
 };
 _bindNav('resetBtn', _runReset);
+
+/* ===== AI診断中のモバイルCTAバー退避 ===== */
+(function() {
+  const mobileCta = document.querySelector('.mobile-bottom-cta');
+  const shindanSection = document.getElementById('shindan');
+  if (!mobileCta || !shindanSection) return;
+
+  /* IntersectionObserver: shindan が 5% 以上見えたらCTAバーを退避 */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        mobileCta.classList.add('shindan-active');
+      } else {
+        mobileCta.classList.remove('shindan-active');
+      }
+    });
+  }, { threshold: 0.05 });
+  obs.observe(shindanSection);
+})();
 
 /* ===== お問い合わせフォーム ===== */
 document.getElementById('contactForm').addEventListener('submit', e => {
